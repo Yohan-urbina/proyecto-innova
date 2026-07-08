@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Innova - Inventario</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Inventario de Productos - Innova</h1>
+    <table>
+        <thead>
+            <tr><th>Nombre</th><th>Precio</th><th>Stock</th></tr>
+        </thead>
+        <tbody id="tabla-body">
+            </tbody>
+    </table>
+
+    <script>
+        // REEMPLAZA ESTOS DATOS CON LOS TUYOS
+        const SUPABASE_URL = https://fskunhjcxbcqvcaflnpi.supabase.co/rest/v1/
+;
+        const SUPABASE_KEY = sb_publishable_9-ZBWlIWemOLtwwIU-yXOQ_XGge60CJ;
+        
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function cargarProductos() {
+            const { data, error } = await supabase.from('productos').select('*');
+            
+            if (error) {
+                console.error("Error al cargar:", error);
+                return;
+            }
+
+            const tbody = document.getElementById('tabla-body');
+            data.forEach(p => {
+                const fila = `<tr><td>${p.nombre}</td><td>$${p.precio}</td><td>${p.stock}</td></tr>`;
+                tbody.innerHTML += fila;
+            });
+        }
+
+        cargarProductos();
+    </script>
+</body>
+</html>
